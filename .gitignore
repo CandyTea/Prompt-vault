@@ -1,0 +1,20 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Maven wrapper / build caches
+.mvn/timing.properties
+
+# Java crash logs
+hs_err_pid*
+replay_pid*
+
+# OS / editor temp files
+*.orig

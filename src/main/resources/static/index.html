@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Vault - AI 提示词整理平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page-shell">
+    <aside class="sidebar">
+        <div>
+            <p class="eyebrow">Graduation Project / Spring Boot</p>
+            <h1>Prompt Vault</h1>
+            <p class="sidebar-desc">一个用于整理、归档、筛选与复用 AI Prompt 的实用型平台，适合作为大学毕业设计展示项目。</p>
+        </div>
+        <div class="sidebar-card">
+            <span>系统价值</span>
+            <ul>
+                <li>沉淀高质量 Prompt 资产</li>
+                <li>支持收藏、检索、分类管理</li>
+                <li>适合论文、办公、运营等场景</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-panel">
+            <div>
+                <p class="section-tag">AI Prompt 知识库</p>
+                <h2>把分散的灵感，整理成可复用的生产力。</h2>
+                <p class="hero-text">支持新增、编辑、删除、收藏与关键词搜索，前后端一体化部署，直接由 Spring Boot 提供页面与接口。</p>
+            </div>
+            <button class="primary-btn" id="openCreateBtn">+ 新建 Prompt</button>
+        </section>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="toolbar">
+            <div class="search-box">
+                <input type="text" id="keywordInput" placeholder="搜索标题、内容、场景、标签...">
+            </div>
+            <select id="categoryFilter">
+                <option value="">全部分类</option>
+            </select>
+            <label class="favorite-filter">
+                <input type="checkbox" id="favoriteOnly">
+                仅看收藏
+            </label>
+            <button class="ghost-btn" id="searchBtn">筛选</button>
+        </section>
+
+        <section class="content-grid">
+            <div class="list-panel">
+                <div class="panel-head">
+                    <h3>Prompt 列表</h3>
+                    <span id="listCount">0 条记录</span>
+                </div>
+                <div id="promptList" class="prompt-list"></div>
+            </div>
+
+            <div class="detail-panel" id="detailPanel">
+                <div class="empty-state">请选择左侧 Prompt 查看详细内容</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal hidden" id="formModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3 id="modalTitle">新建 Prompt</h3>
+            <button class="icon-btn" id="closeModalBtn">×</button>
+        </div>
+        <form id="promptForm" class="prompt-form">
+            <input type="hidden" id="promptId">
+            <div class="form-grid">
+                <label>
+                    标题
+                    <input type="text" id="title" required maxlength="120">
+                </label>
+                <label>
+                    分类
+                    <input type="text" id="category" required maxlength="80">
+                </label>
+                <label>
+                    使用场景
+                    <input type="text" id="scenario" required maxlength="80">
+                </label>
+                <label>
+                    推荐模型
+                    <input type="text" id="modelSuggestion" maxlength="120">
+                </label>
+                <label>
+                    难度
+                    <select id="difficulty" required>
+                        <option value="BEGINNER">入门</option>
+                        <option value="INTERMEDIATE">进阶</option>
+                        <option value="ADVANCED">高级</option>
+                    </select>
+                </label>
+                <label>
+                    状态
+                    <select id="status" required>
+                        <option value="ACTIVE">启用</option>
+                        <option value="DRAFT">草稿</option>
+                        <option value="ARCHIVED">归档</option>
+                    </select>
+                </label>
+                <label>
+                    来源
+                    <input type="text" id="source" maxlength="120">
+                </label>
+                <label>
+                    使用次数
+                    <input type="number" id="useCount" min="0" value="0">
+                </label>
+            </div>
+            <label>
+                摘要
+                <input type="text" id="summary" required maxlength="300">
+            </label>
+            <label>
+                标签（英文逗号分隔）
+                <input type="text" id="tags" placeholder="论文, 润色, 办公">
+            </label>
+            <label>
+                Prompt 内容
+                <textarea id="content" rows="8" required></textarea>
+            </label>
+            <label>
+                备注
+                <textarea id="notes" rows="3"></textarea>
+            </label>
+            <label class="favorite-check">
+                <input type="checkbox" id="favorite">
+                设为收藏
+            </label>
+            <div class="form-actions">
+                <button type="button" class="ghost-btn" id="cancelBtn">取消</button>
+                <button type="submit" class="primary-btn">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
